@@ -1,0 +1,15 @@
+{
+  "name": "telugu_transliterator",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "telugu_transliterator_bg.wasm",
+    "telugu_transliterator.js",
+    "telugu_transliterator.d.ts"
+  ],
+  "main": "telugu_transliterator.js",
+  "types": "telugu_transliterator.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

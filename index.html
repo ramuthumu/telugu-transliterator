@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Telugu Transliterator</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 16px;
+      color: #222;
+    }
+    h1 { font-size: 1.4rem; }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 1.3rem;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: vertical;
+    }
+    #input { height: 80px; }
+    #output {
+      height: 120px;
+      background: #f7f5ee;
+      font-family: "Noto Sans Telugu", sans-serif;
+    }
+    .hint {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 4px;
+    }
+    label { font-weight: 600; display: block; margin: 20px 0 6px; }
+  </style>
+</head>
+<body>
+  <h1>English → Telugu Transliterator</h1>
+  <p class="hint">
+    Type phonetically in lowercase. Double a vowel for a long sound
+    (a→aa, i→ii, u→uu). Capital <b>T D N L</b> = retroflex consonants.
+    Capital <b>M</b> = ం (anusvara), <b>H</b> = ః (visarga).
+  </p>
+
+  <label for="input">Type here (e.g. "namaste", "dhanyavaadaalu", "haidaraabaad")</label>
+  <textarea id="input" autofocus placeholder="type here..."></textarea>
+
+  <label for="output">Telugu output</label>
+  <textarea id="output" readonly></textarea>
+
+  <script type="module">
+    import init, { transliterate } from './pkg/telugu_transliterator.js';
+
+    async function main() {
+      await init();
+      const input = document.getElementById('input');
+      const output = document.getElementById('output');
+      const update = () => { output.value = transliterate(input.value); };
+      input.addEventListener('input', update);
+      update();
+    }
+
+    main();
+  </script>
+</body>
+</html>
